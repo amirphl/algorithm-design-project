@@ -79,10 +79,7 @@ def do_edge_coloring(input_path1):
             src.append(int(row[0]))
             dst.append(int(row[1]))
             colors.append(int(row[2]))
-            temp = int(row[0])
-            if int(row[1]) > temp:
-                temp = int(row[1])
-            my_max = temp
+            my_max = max(my_max, int(row[0]), int(row[1]))
     for i in range(0, len(src)):
         if src[i] == dst[i]:
             continue

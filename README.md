@@ -1,36 +1,75 @@
 # Algorithm Design Project
 
-## Description
-implementations of vertex coloring for directed graphs and edge coloring for complete graphs using minimum number of colors and execution time (polynomial) + simulation
+Java implementations of greedy vertex coloring for graphs and minimum edge coloring for complete graphs, with optional Matplotlib visualizations.
 
-## Getting Started
+## Prerequisites
 
-### Dependencies
-python 3.5</br>
-Java 1.8</br>
-libraries: csv, matplotlib
+- JDK 17 (the application is compiled for Java 8 compatibility)
+- Maven 3.9 or newer
+- Optional, for visualizations: Python 3.9 or newer
 
-### Executing program
+The commands below were tested with Temurin JDK 17, Maven 3.9.9, and Python 3.12.
 
-* Vertex Coloring Example:
-```
-java -jar mincolorcoloring.jar $path_to_input_graph_without_space $number_of_vertices $path_to_output_without_space
-```
-```
-java -jar mincolorcoloring.jar /home/amirphl/graph.csv 100 /home/amirphl/output.csv
-```
-* Edge Coloring Example:
-```
-java -jar mincolorcoloring.jar $number_of_vertices $path_to_output_without_space
-```
-```
-java -jar mincolorcoloring.jar 100 /home/amirphl/output.csv
-```
-* Simulation (simulation\graph_coloring\runapp.py):
-```
-python3.5 runapp.py
+## Clone and build
+
+```sh
+git clone https://github.com/amirphl/algorithm-design-project.git
+cd algorithm-design-project
+mvn clean verify
 ```
 
-### Examples
-![edge coloring example](https://github.com/amirphl/algorithm-design-project/blob/master/edge-coloring-result-example.PNG)
-![vertex coloring example](https://github.com/amirphl/algorithm-design-project/blob/master/vertex-coloring-result-example.PNG)
+This runs lint checks and tests and creates `target/mincolorcoloring.jar`.
+
+## Usage
+
+### Vertex coloring
+
+Provide a CSV file with one edge per line: `source,destination`. Vertex labels must be non-negative integers. Edges are treated as undirected by the coloring algorithm.
+
+```sh
+java -jar target/mincolorcoloring.jar INPUT.csv VERTEX_COUNT OUTPUT.csv
+java -jar target/mincolorcoloring.jar inputs+outputs/vertex-coloring-inputs/in1.csv 11 /tmp/vertex-colors.csv
+```
+
+The output contains `vertex,color` rows. `VERTEX_COUNT` is retained for command-line compatibility; the implementation infers the vertices present in the input file. The greedy algorithm produces a valid coloring, but the minimum number of colors is not guaranteed for every graph.
+
+### Edge coloring
+
+```sh
+java -jar target/mincolorcoloring.jar VERTEX_COUNT OUTPUT.csv
+java -jar target/mincolorcoloring.jar 4 /tmp/edge-colors.csv
+```
+
+This colors the complete graph with the given number of vertices. The output contains `source,destination,color` rows, including a row for every ordered vertex pair. For an odd vertex count, the algorithm adds a synthetic vertex numbered `VERTEX_COUNT`; rows containing that vertex can be ignored.
+
+### Visualize results
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r simulation/requirements.txt
+cd simulation/graph_coloring
+python3 runapp.py
+```
+
+Follow the prompts. Vertex visualization requires both the input graph and the generated vertex-color CSV; edge visualization requires the generated edge-color CSV. On Windows, activate the virtual environment with `.venv\Scripts\activate`.
+
+## Tests and lint
+
+```sh
+mvn test
+mvn checkstyle:check
+mvn clean verify
+python3 -m unittest discover -s simulation/graph_coloring -p 'test_*.py'
+```
+
+The Python tests require the packages from `simulation/requirements.txt`. `mvn clean verify` runs both Java tests and Checkstyle.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and pull requests are welcome through the GitHub templates.
+
+## Examples
+
+![Edge coloring example](edge-coloring-result-example.PNG)
+![Vertex coloring example](vertex-coloring-result-example.PNG)
