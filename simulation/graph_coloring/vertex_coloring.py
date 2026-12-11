@@ -54,6 +54,7 @@ def do_vertex_coloring(input_path1, input_path2):
             unsorted_set.add(int(row[1]))
 
     table = do_normalization(unsorted_set)
+    original_labels = {normalized: original for original, normalized in table.items()}
 
     with open(input_path1, 'r') as csv_file:
         reader = csv.reader(csv_file)
@@ -85,9 +86,9 @@ def do_vertex_coloring(input_path1, input_path2):
         y = get_y(x)
         a = dst[i]
         b = get_y(a)
-        pyplot.scatter(x, y, c=get_color(colors[x]), marker='o')
+        pyplot.scatter(x, y, c=get_color(colors[original_labels[x]]), marker='o')
         pyplot.annotate(x, (x, y), size=10)
-        pyplot.scatter(a, b, c=get_color(colors[a]), marker='o')
+        pyplot.scatter(a, b, c=get_color(colors[original_labels[a]]), marker='o')
         pyplot.annotate(a, (a, b), size=10)
 
     pyplot.show()

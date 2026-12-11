@@ -1,2 +1,15 @@
-.idea/
-__pycache__
+# Maven
+/target/
+
+# IDE and build output
+/.idea/
+/out/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+/.venv/
+
+# macOS
+.DS_Store
