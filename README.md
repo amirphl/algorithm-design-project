@@ -52,7 +52,22 @@ cd simulation/graph_coloring
 python3 runapp.py
 ```
 
-Follow the prompts. Vertex visualization requires both the input graph and the generated vertex-color CSV; edge visualization requires the generated edge-color CSV. On Windows, activate the virtual environment with `.venv\Scripts\activate`.
+Vertex visualization requires both the input graph and its vertex-color CSV. To visualize the included vertex sample, enter these responses:
+
+```text
+Enter 0 for vertex coloring and 1 for edge coloring: 0
+Enter path of input-graph: test_cases/vertex-coloring-inputs/in1.csv
+Enter output path of vertex coloring of graph entered in previous request: test_cases/vertex-coloring-outputs/out1.csv
+```
+
+To visualize the included edge sample instead, run `python3 runapp.py` again and enter:
+
+```text
+Enter 0 for vertex coloring and 1 for edge coloring: 1
+Enter output path of edge coloring: test_cases/edge/k3.csv
+```
+
+To visualize output generated using the commands above, replace these sample paths with `/tmp/vertex-colors.csv` or `/tmp/edge-colors.csv`. On Windows, activate the virtual environment with `.venv\Scripts\activate`.
 
 ## Tests and lint
 
